@@ -12,6 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   
   <!-- Custom Stylesheet -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23101315'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23f59e0b'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -29,6 +30,7 @@
         <!-- Desktop Navigation Links & Language Switcher -->
         <div class="nav-links-desktop">
           <a href="#work" class="nav-link" data-i18n="nav_work">Work</a>
+          <a href="#activity" class="nav-link" data-i18n="nav_activity">Activity</a>
           <a href="#expertise" class="nav-link" data-i18n="nav_expertise">Expertise</a>
           <a href="#about" class="nav-link" data-i18n="nav_about">About</a>
           <a href="#contact" class="nav-link" data-i18n="nav_contact">Contact</a>
@@ -71,6 +73,7 @@
       <div class="mobile-nav-drawer" id="mobileNav">
         <div class="mobile-nav-content">
           <a href="#work" class="mobile-nav-link" data-i18n="nav_work">Work</a>
+          <a href="#activity" class="mobile-nav-link" data-i18n="nav_activity">Activity</a>
           <a href="#expertise" class="mobile-nav-link" data-i18n="nav_expertise">Expertise</a>
           <a href="#about" class="mobile-nav-link" data-i18n="nav_about">About</a>
           <a href="#contact" class="mobile-nav-link" data-i18n="nav_contact">Contact</a>
@@ -569,13 +572,13 @@
                     Real-time electrical energy monitoring that collects power telemetry from equipment feeders and streams measurements to an edge/cloud platform for consumption analysis and anomaly alerts.
                   </p>
 
-                  <a href="#contact" class="project-case-link">
+                  <button type="button" class="project-case-link" data-project-modal="proj_1">
                     <span data-i18n="link_case_study">Case study</span>
                     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                       <path d="M7 7h10v10"></path>
                       <path d="M7 17 17 7"></path>
                     </svg>
-                  </a>
+                  </button>
                 </div>
 
                 <!-- Right Details -->
@@ -625,13 +628,13 @@
                     Building automation prototype monitoring environmental conditions and controlling connected equipment through a centralized control architecture with scheduled and setpoint-driven logic.
                   </p>
 
-                  <a href="#contact" class="project-case-link">
+                  <button type="button" class="project-case-link" data-project-modal="proj_2">
                     <span data-i18n="link_case_study">Case study</span>
                     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                       <path d="M7 7h10v10"></path>
                       <path d="M7 17 17 7"></path>
                     </svg>
-                  </a>
+                  </button>
                 </div>
 
                 <!-- Right Details -->
@@ -681,13 +684,13 @@
                     Protocol-translating gateway that polls Modbus RTU field devices over RS-485, buffers readings locally, and publishes normalized telemetry upstream over MQTT with store-and-forward on link loss.
                   </p>
 
-                  <a href="#contact" class="project-case-link">
+                  <button type="button" class="project-case-link" data-project-modal="proj_3">
                     <span data-i18n="link_case_study">Case study</span>
                     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                       <path d="M7 7h10v10"></path>
                       <path d="M7 17 17 7"></path>
                     </svg>
-                  </a>
+                  </button>
                 </div>
 
                 <!-- Right Details -->
@@ -720,11 +723,57 @@
         </div>
       </section>
 
-      <!-- Section 05: Toolbox -->
-      <section class="content-section section-bordered">
+      <!-- Section 05: Engineering Activity & Field Log -->
+      <section id="activity" class="content-section section-bordered">
         <div class="container">
           <div class="section-tag">
             <span class="label-mono text-primary">05</span>
+            <span class="label-mono" data-i18n="sec_act_tag">Field &amp; Lab Activity</span>
+          </div>
+
+          <div class="activity-header-row">
+            <div>
+              <h2 class="section-heading" data-i18n="sec_act_heading">Engineering Activity Log</h2>
+              <p class="section-lead" data-i18n="sec_act_lead">Ongoing field commissioning, bench tests, and hardware builds — updated continuously with documentation photos.</p>
+            </div>
+
+            <div class="activity-telemetry-bar" aria-label="Activity summary">
+              <div class="telemetry-metric">
+                <span class="label-mono" data-i18n="act_metric_total">Logged</span>
+                <span class="telemetry-metric-value" id="actCountTotal">0</span>
+              </div>
+              <div class="telemetry-metric">
+                <span class="label-mono" data-i18n="act_metric_photos">Photos</span>
+                <span class="telemetry-metric-value text-signal" id="actCountPhotos">0</span>
+              </div>
+              <div class="telemetry-metric">
+                <span class="label-mono" data-i18n="act_metric_pending">Pending Media</span>
+                <span class="telemetry-metric-value text-primary" id="actCountPending">0</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Filter Controls -->
+          <div class="activity-controls">
+            <div class="activity-filters" role="group" aria-label="Filter activities by domain">
+              <button type="button" class="filter-pill active" data-filter="all" data-i18n="filter_all">All</button>
+              <button type="button" class="filter-pill" data-filter="embedded" data-i18n="filter_embedded">Embedded</button>
+              <button type="button" class="filter-pill" data-filter="iiot" data-i18n="filter_iiot">IIoT</button>
+              <button type="button" class="filter-pill" data-filter="bms" data-i18n="filter_bms">BACS / BMS</button>
+              <button type="button" class="filter-pill" data-filter="plc" data-i18n="filter_plc">PLC &amp; Panel</button>
+            </div>
+          </div>
+
+          <!-- Dynamic Activity Grid -->
+          <div class="activity-grid" id="activityGrid" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- Section 06: Toolbox -->
+      <section class="content-section section-bordered">
+        <div class="container">
+          <div class="section-tag">
+            <span class="label-mono text-primary">06</span>
             <span class="label-mono" data-i18n="sec5_tag">Toolbox</span>
           </div>
 
@@ -784,11 +833,11 @@
         </div>
       </section>
 
-      <!-- Section 06: Philosophy -->
+      <!-- Section 07: Philosophy -->
       <section class="content-section section-bordered">
         <div class="container">
           <div class="section-tag">
-            <span class="label-mono text-primary">06</span>
+            <span class="label-mono text-primary">07</span>
             <span class="label-mono" data-i18n="sec6_tag">Philosophy</span>
           </div>
 
@@ -817,11 +866,11 @@
         </div>
       </section>
 
-      <!-- Section 07: Contact -->
+      <!-- Section 08: Contact -->
       <section id="contact" class="content-section section-bordered grid-bg">
         <div class="container">
           <div class="section-tag">
-            <span class="label-mono text-primary">07</span>
+            <span class="label-mono text-primary">08</span>
             <span class="label-mono" data-i18n="sec7_tag">Contact</span>
           </div>
 
@@ -875,7 +924,78 @@
     </footer>
   </div>
 
+  <!-- Project Specification Modal -->
+  <div class="modal-backdrop" id="projectModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div class="modal-header-meta">
+          <span class="label-mono text-primary" id="projectModalCode">01</span>
+          <span class="label-mono" id="projectModalDomain">Domain</span>
+        </div>
+        <button type="button" class="modal-close-btn" id="closeProjectModal" aria-label="Close modal">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <h3 class="modal-title" id="projectModalTitle">Project Title</h3>
+        <p class="modal-desc" id="projectModalDesc"></p>
+        <div class="modal-specs-grid">
+          <div class="modal-spec-box">
+            <span class="label-mono text-primary" data-i18n="modal_problem">Engineering Challenge</span>
+            <p id="projectModalProblem"></p>
+          </div>
+          <div class="modal-spec-box">
+            <span class="label-mono text-signal" data-i18n="modal_solution">System Architecture</span>
+            <p id="projectModalSolution"></p>
+          </div>
+        </div>
+        <div class="modal-stack-row">
+          <span class="label-mono" data-i18n="lbl_stack">Stack</span>
+          <ul class="tech-pill-list" id="projectModalStack"></ul>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <a href="#contact" class="btn-primary" id="projectModalContactBtn" data-i18n="modal_discuss">Discuss This System</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Activity Photo Lightbox Modal -->
+  <div class="modal-backdrop" id="mediaLightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox-panel">
+      <div class="modal-header">
+        <div class="modal-header-meta">
+          <span class="label-mono text-primary" id="lightboxLogId">LOG-001</span>
+          <span class="label-mono" id="lightboxCounter">1 / 1</span>
+        </div>
+        <button type="button" class="modal-close-btn" id="closeLightbox" aria-label="Close lightbox">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="lightbox-stage">
+        <button type="button" class="lightbox-nav-btn lightbox-prev" id="lightboxPrev" aria-label="Previous photo">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+        <img src="" alt="" id="lightboxImg" class="lightbox-img">
+        <button type="button" class="lightbox-nav-btn lightbox-next" id="lightboxNext" aria-label="Next photo">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+      </div>
+      <div class="lightbox-caption-bar">
+        <h3 class="lightbox-title" id="lightboxTitle"></h3>
+        <p class="lightbox-caption" id="lightboxCaption"></p>
+      </div>
+    </div>
+  </div>
+
   <!-- Custom Scripts -->
+  <script src="activities.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

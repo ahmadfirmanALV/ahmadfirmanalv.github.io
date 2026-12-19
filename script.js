@@ -10,6 +10,7 @@ const translations = {
     
     // Navbar
     nav_work: "Work",
+    nav_activity: "Activity",
     nav_expertise: "Expertise",
     nav_about: "About",
     nav_contact: "Contact",
@@ -107,7 +108,30 @@ const translations = {
     proj_3_desc: "Protocol-translating gateway that polls Modbus RTU field devices over RS-485, buffers readings locally, and publishes normalized telemetry upstream over MQTT with store-and-forward on link loss.",
     proj_3_domain: "IIoT",
 
-    // Section 05: Toolbox
+    // Section 05: Activity Log
+    sec_act_tag: "Field & Lab Activity",
+    sec_act_heading: "Engineering Activity Log",
+    sec_act_lead: "Ongoing field commissioning, bench tests, and hardware builds — updated continuously with documentation photos.",
+    act_metric_total: "Logged",
+    act_metric_photos: "Photos",
+    act_metric_pending: "Pending Media",
+    filter_all: "All",
+    filter_embedded: "Embedded",
+    filter_iiot: "IIoT",
+    filter_bms: "BACS / BMS",
+    filter_plc: "PLC & Panel",
+    act_status_documented: "Documented",
+    act_status_in_progress: "In Progress",
+    act_status_photo_pending: "Photo Pending",
+    act_awaiting_photo: "Media slot // Awaiting field photo",
+    act_empty: "No activity logs match this filter yet.",
+
+    // Project Modals
+    modal_problem: "Engineering Challenge",
+    modal_solution: "System Architecture",
+    modal_discuss: "Discuss This System",
+
+    // Section 06: Toolbox
     sec5_tag: "Toolbox",
     sec5_heading: "Technology I work with",
     cat_hardware: "Hardware",
@@ -147,6 +171,7 @@ const translations = {
 
     // Navbar
     nav_work: "Proyek",
+    nav_activity: "Aktivitas",
     nav_expertise: "Keahlian",
     nav_about: "Tentang",
     nav_contact: "Kontak",
@@ -244,7 +269,30 @@ const translations = {
     proj_3_desc: "Gateway penerjemah protokol yang melakukan polling perangkat lapangan Modbus RTU via RS-485, menyimpan data secara lokal, dan mempublikasikan telemetri ke MQTT dengan store-and-forward.",
     proj_3_domain: "IIoT",
 
-    // Section 05: Toolbox
+    // Section 05: Activity Log
+    sec_act_tag: "Aktivitas Lapangan & Lab",
+    sec_act_heading: "Log Aktivitas Rekayasa",
+    sec_act_lead: "Komisioning lapangan, pengujian meja, dan perakitan perangkat keras yang terus diperbarui beserta foto dokumentasi.",
+    act_metric_total: "Tercatat",
+    act_metric_photos: "Foto",
+    act_metric_pending: "Menunggu Foto",
+    filter_all: "Semua",
+    filter_embedded: "Embedded",
+    filter_iiot: "IIoT",
+    filter_bms: "BACS / BMS",
+    filter_plc: "PLC & Panel",
+    act_status_documented: "Terdokumentasi",
+    act_status_in_progress: "Sedang Berjalan",
+    act_status_photo_pending: "Menunggu Foto",
+    act_awaiting_photo: "Slot media // Menunggu foto lapangan",
+    act_empty: "Belum ada log aktivitas untuk filter ini.",
+
+    // Project Modals
+    modal_problem: "Tantangan Rekayasa",
+    modal_solution: "Arsitektur Sistem",
+    modal_discuss: "Diskusikan Sistem Ini",
+
+    // Section 06: Toolbox
     sec5_tag: "Peralatan",
     sec5_heading: "Teknologi yang Saya Gunakan",
     cat_hardware: "Perangkat Keras",
@@ -338,6 +386,318 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Apply initial language preference
   setLanguage(currentLang);
+
+  // --------------------------------------------------
+  // 1b. Engineering Activity & Field Log Rendering
+  // --------------------------------------------------
+  const activityGrid = document.getElementById('activityGrid');
+  const filterButtons = document.querySelectorAll('.filter-pill');
+  const actCountTotal = document.getElementById('actCountTotal');
+  const actCountPhotos = document.getElementById('actCountPhotos');
+  const actCountPending = document.getElementById('actCountPending');
+  let activeFilter = 'all';
+
+  function getLocalizedField(field, lang) {
+    if (!field) return '';
+    if (typeof field === 'string') return field;
+    return field[lang] || field.en || field.id || '';
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function renderActivities() {
+    if (!activityGrid) return;
+    const allActivities = Array.isArray(window.PORTFOLIO_ACTIVITIES) ? window.PORTFOLIO_ACTIVITIES : [];
+
+    // Update telemetry summary counts
+    const totalPhotos = allActivities.reduce((sum, item) => sum + (Array.isArray(item.images) ? item.images.length : 0), 0);
+    const pendingCount = allActivities.filter((item) => !item.images || item.images.length === 0).length;
+    if (actCountTotal) actCountTotal.textContent = allActivities.length;
+    if (actCountPhotos) actCountPhotos.textContent = totalPhotos;
+    if (actCountPending) actCountPending.textContent = pendingCount;
+
+    const filtered = activeFilter === 'all'
+      ? allActivities
+      : allActivities.filter((item) => item.category === activeFilter);
+
+    if (filtered.length === 0) {
+      activityGrid.innerHTML = `<div class="activity-empty-state">${escapeHtml(translations[currentLang].act_empty)}</div>`;
+      return;
+    }
+
+    activityGrid.innerHTML = filtered.map((item) => {
+      const hasImages = Array.isArray(item.images) && item.images.length > 0;
+      const statusKey = hasImages ? (item.status === 'in_progress' ? 'in_progress' : 'documented') : (item.status || 'photo_pending');
+      const statusLabel = translations[currentLang][`act_status_${statusKey}`] || statusKey;
+      const title = escapeHtml(getLocalizedField(item.title, currentLang));
+      const summary = escapeHtml(getLocalizedField(item.summary, currentLang));
+      const location = escapeHtml(getLocalizedField(item.location, currentLang));
+      const tagsHtml = (item.tags || []).map((tag) => `<li class="tech-pill">${escapeHtml(tag)}</li>`).join('');
+
+      const mediaHtml = hasImages
+        ? `<button type="button" class="activity-media-btn" data-lightbox-id="${escapeHtml(item.id)}" aria-label="${title}">
+             <img src="${escapeHtml(item.images[0].src)}" alt="${title}" class="activity-photo" loading="lazy">
+             <span class="activity-media-badge">
+               <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+               ${item.images.length}
+             </span>
+           </button>`
+        : `<div class="activity-placeholder">
+             <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+               <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path>
+               <circle cx="12" cy="13" r="3"></circle>
+             </svg>
+             <span class="activity-placeholder-label">${escapeHtml(translations[currentLang].act_awaiting_photo)}</span>
+           </div>`;
+
+      return `
+        <article class="activity-card">
+          <div class="activity-media">${mediaHtml}</div>
+          <div class="activity-body">
+            <div class="activity-meta-top">
+              <div class="activity-id-date">
+                <span class="text-primary">${escapeHtml(item.id)}</span>
+                <span>·</span>
+                <time datetime="${escapeHtml(item.date)}">${escapeHtml(item.date)}</time>
+              </div>
+              <span class="activity-status-chip status-${escapeHtml(statusKey)}">${escapeHtml(statusLabel)}</span>
+            </div>
+            <h3 class="activity-title">${title}</h3>
+            <p class="activity-summary">${summary}</p>
+            <div class="activity-footer-meta">
+              ${location ? `<div class="activity-location">
+                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                <span>${location}</span>
+              </div>` : ''}
+              <ul class="tech-pill-list">${tagsHtml}</ul>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join('');
+  }
+
+  filterButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeFilter = btn.getAttribute('data-filter') || 'all';
+      filterButtons.forEach((b) => b.classList.toggle('active', b === btn));
+      renderActivities();
+    });
+  });
+
+  // Re-render activities whenever language changes
+  langButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      renderActivities();
+    });
+  });
+
+  renderActivities();
+
+  // --------------------------------------------------
+  // 1c. Project Case Study Modal
+  // --------------------------------------------------
+  const projectSpecs = {
+    proj_1: {
+      code: '01',
+      stack: ['ESP32', 'PZEM-004T', 'MQTT', 'Node-RED', 'PostgreSQL'],
+      en: {
+        domain: 'Energy Management',
+        title: 'Smart Energy Monitoring System',
+        desc: 'Real-time electrical energy monitoring that collects power telemetry from equipment feeders and streams measurements to an edge/cloud platform for consumption analysis and anomaly alerts.',
+        problem: 'Unmonitored feeder loads made it difficult to spot power factor degradation, peak demand spikes, and off-hours equipment waste.',
+        solution: 'Deployed ESP32 + PZEM sensor nodes polling voltage, current, kW, and kWh over UART, publishing JSON payloads via MQTT into Node-RED and PostgreSQL for time-series dashboards.'
+      },
+      id: {
+        domain: 'Manajemen Energi',
+        title: 'Sistem Pemantauan Energi Pintar',
+        desc: 'Pemantauan energi listrik real-time yang mengumpulkan telemetri daya dari panel peralatan dan mengalirkan data ke platform edge/cloud untuk analisis konsumsi dan peringatan anomali.',
+        problem: 'Beban feeder yang tidak terpantau menyulitkan deteksi penurunan faktor daya, lonjakan beban puncak, dan pemborosan daya di luar jam operasional.',
+        solution: 'Memasang node sensor ESP32 + PZEM yang membaca tegangan, arus, kW, dan kWh via UART, lalu mempublikasikan payload JSON melalui MQTT ke Node-RED dan PostgreSQL.'
+      }
+    },
+    proj_2: {
+      code: '02',
+      stack: ['ESP32', 'Sensors', 'MQTT', 'PLC', 'Dashboard'],
+      en: {
+        domain: 'BACS / BMS',
+        title: 'Smart Building Automation',
+        desc: 'Building automation prototype monitoring environmental conditions and controlling connected equipment through a centralized control architecture with scheduled and setpoint-driven logic.',
+        problem: 'Manual HVAC and lighting operation caused inconsistent zone comfort and unnecessary energy usage across operating schedules.',
+        solution: 'Built a centralized supervisory architecture combining environmental sensors, PLC/relay interlocks, and MQTT-connected schedules with live operator override.'
+      },
+      id: {
+        domain: 'BACS / BMS',
+        title: 'Otomasi Gedung Pintar',
+        desc: 'Prototipe otomasi gedung yang memantau kondisi lingkungan dan mengendalikan peralatan terhubung melalui arsitektur kontrol terpusat berbasis jadwal dan nilai setpoint.',
+        problem: 'Pengoperasian HVAC dan pencahayaan secara manual menyebabkan kenyamanan zona tidak konsisten dan pemborosan energi.',
+        solution: 'Membangun arsitektur pengawasan terpusat yang menggabungkan sensor lingkungan, interlock PLC/relai, dan jadwal terhubung MQTT dengan kontrol operator langsung.'
+      }
+    },
+    proj_3: {
+      code: '03',
+      stack: ['ESP32', 'Modbus RTU', 'RS-485', 'MQTT', 'Edge Computing'],
+      en: {
+        domain: 'IIoT',
+        title: 'Industrial IoT Gateway',
+        desc: 'Protocol-translating gateway that polls Modbus RTU field devices over RS-485, buffers readings locally, and publishes normalized telemetry upstream over MQTT with store-and-forward on link loss.',
+        problem: 'Legacy RS-485 field meters lacked IP connectivity and dropped telemetry whenever plant Wi-Fi or WAN links experienced brief outages.',
+        solution: 'Engineered an edge gateway with deterministic Modbus RTU polling, local ring-buffer persistence, and automatic MQTT store-and-forward recovery.'
+      },
+      id: {
+        domain: 'IIoT',
+        title: 'Gateway IoT Industri',
+        desc: 'Gateway penerjemah protokol yang melakukan polling perangkat lapangan Modbus RTU via RS-485, menyimpan data secara lokal, dan mempublikasikan telemetri ke MQTT dengan store-and-forward.',
+        problem: 'Meter lapangan RS-485 lama tidak memiliki konektivitas IP dan kehilangan data saat jaringan Wi-Fi atau WAN pabrik mengalami gangguan.',
+        solution: 'Merancang gateway edge dengan polling Modbus RTU deterministik, penyimpanan ring-buffer lokal, dan pemulihan otomatis MQTT store-and-forward.'
+      }
+    }
+  };
+
+  const projectModal = document.getElementById('projectModal');
+  const closeProjectModal = document.getElementById('closeProjectModal');
+  const projectModalContactBtn = document.getElementById('projectModalContactBtn');
+
+  function openProjectModal(projKey) {
+    const spec = projectSpecs[projKey];
+    if (!spec || !projectModal) return;
+    const copy = spec[currentLang] || spec.en;
+    document.getElementById('projectModalCode').textContent = spec.code;
+    document.getElementById('projectModalDomain').textContent = copy.domain;
+    document.getElementById('projectModalTitle').textContent = copy.title;
+    document.getElementById('projectModalDesc').textContent = copy.desc;
+    document.getElementById('projectModalProblem').textContent = copy.problem;
+    document.getElementById('projectModalSolution').textContent = copy.solution;
+    document.getElementById('projectModalStack').innerHTML = spec.stack
+      .map((s) => `<li class="tech-pill">${escapeHtml(s)}</li>`)
+      .join('');
+    projectModal.classList.add('open');
+    projectModal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeAllModals() {
+    if (projectModal) {
+      projectModal.classList.remove('open');
+      projectModal.setAttribute('aria-hidden', 'true');
+    }
+    if (mediaLightbox) {
+      mediaLightbox.classList.remove('open');
+      mediaLightbox.setAttribute('aria-hidden', 'true');
+    }
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('[data-project-modal]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      openProjectModal(btn.getAttribute('data-project-modal'));
+    });
+  });
+
+  if (closeProjectModal) closeProjectModal.addEventListener('click', closeAllModals);
+  if (projectModalContactBtn) projectModalContactBtn.addEventListener('click', closeAllModals);
+  if (projectModal) {
+    projectModal.addEventListener('click', (e) => {
+      if (e.target === projectModal) closeAllModals();
+    });
+  }
+
+  // --------------------------------------------------
+  // 1d. Activity Photo Lightbox
+  // --------------------------------------------------
+  const mediaLightbox = document.getElementById('mediaLightbox');
+  const closeLightbox = document.getElementById('closeLightbox');
+  const lightboxPrev = document.getElementById('lightboxPrev');
+  const lightboxNext = document.getElementById('lightboxNext');
+  let lightboxItem = null;
+  let lightboxIndex = 0;
+
+  function updateLightboxView() {
+    if (!lightboxItem || !lightboxItem.images || !lightboxItem.images.length) return;
+    const imgObj = lightboxItem.images[lightboxIndex];
+    document.getElementById('lightboxLogId').textContent = lightboxItem.id;
+    document.getElementById('lightboxCounter').textContent = `${lightboxIndex + 1} / ${lightboxItem.images.length}`;
+    const imgEl = document.getElementById('lightboxImg');
+    imgEl.src = imgObj.src;
+    imgEl.alt = getLocalizedField(imgObj.caption, currentLang) || getLocalizedField(lightboxItem.title, currentLang);
+    document.getElementById('lightboxTitle').textContent = getLocalizedField(lightboxItem.title, currentLang);
+    document.getElementById('lightboxCaption').textContent = getLocalizedField(imgObj.caption, currentLang);
+    const showNav = lightboxItem.images.length > 1;
+    if (lightboxPrev) lightboxPrev.style.display = showNav ? 'flex' : 'none';
+    if (lightboxNext) lightboxNext.style.display = showNav ? 'flex' : 'none';
+  }
+
+  if (activityGrid) {
+    activityGrid.addEventListener('click', (e) => {
+      const trigger = e.target.closest('[data-lightbox-id]');
+      if (!trigger) return;
+      const id = trigger.getAttribute('data-lightbox-id');
+      const allActivities = Array.isArray(window.PORTFOLIO_ACTIVITIES) ? window.PORTFOLIO_ACTIVITIES : [];
+      const found = allActivities.find((a) => a.id === id);
+      if (found && found.images && found.images.length > 0 && mediaLightbox) {
+        lightboxItem = found;
+        lightboxIndex = 0;
+        updateLightboxView();
+        mediaLightbox.classList.add('open');
+        mediaLightbox.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+    });
+  }
+
+  if (lightboxPrev) {
+    lightboxPrev.addEventListener('click', () => {
+      if (!lightboxItem) return;
+      lightboxIndex = (lightboxIndex - 1 + lightboxItem.images.length) % lightboxItem.images.length;
+      updateLightboxView();
+    });
+  }
+
+  if (lightboxNext) {
+    lightboxNext.addEventListener('click', () => {
+      if (!lightboxItem) return;
+      lightboxIndex = (lightboxIndex + 1) % lightboxItem.images.length;
+      updateLightboxView();
+    });
+  }
+
+  if (closeLightbox) closeLightbox.addEventListener('click', closeAllModals);
+  if (mediaLightbox) {
+    mediaLightbox.addEventListener('click', (e) => {
+      if (e.target === mediaLightbox) closeAllModals();
+    });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeAllModals();
+  });
+
+  // --------------------------------------------------
+  // 1e. Subtle Scroll Reveal
+  // --------------------------------------------------
+  const revealTargets = document.querySelectorAll('.content-section, .project-card, .capability-card');
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+
+    revealTargets.forEach((el) => {
+      el.classList.add('reveal');
+      observer.observe(el);
+    });
+  }
 
   // --------------------------------------------------
   // 2. Mobile Menu Toggle
