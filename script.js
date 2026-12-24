@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Engineering Portfolio - Circuit Sense Forge
  * Vanilla JavaScript for Mobile Navigation, Scroll Interactions & Bilingual (EN / ID) Support
  */
@@ -98,14 +98,14 @@ const translations = {
     lbl_domain: "Domain",
     lbl_stack: "Stack",
     lbl_telemetry: "Telemetry",
-    proj_1_title: "Smart Energy Monitoring System",
-    proj_1_desc: "Real-time electrical energy monitoring that collects power telemetry from equipment feeders and streams measurements to an edge/cloud platform for consumption analysis and anomaly alerts.",
+    proj_1_title: "Energy & Occupancy Monitoring for Energy Saving",
+    proj_1_desc: "Monitoring energy and occupancy in buildings to drive energy saving and detect consumption anomalies.",
     proj_1_domain: "Energy Management",
-    proj_2_title: "Smart Building Automation",
-    proj_2_desc: "Building automation prototype monitoring environmental conditions and controlling connected equipment through a centralized control architecture with scheduled and setpoint-driven logic.",
+    proj_2_title: "Anomaly Detection Kit vs IKE",
+    proj_2_desc: "Monitoring kit that detects anomalies by comparing measured consumption with IKE (Energy Consumption Index).",
     proj_2_domain: "BACS / BMS",
-    proj_3_title: "Industrial IoT Gateway",
-    proj_3_desc: "Protocol-translating gateway that polls Modbus RTU field devices over RS-485, buffers readings locally, and publishes normalized telemetry upstream over MQTT with store-and-forward on link loss.",
+    proj_3_title: "PLTMH & PLTS Monitoring + Digital Twin",
+    proj_3_desc: "Monitoring and data acquisition for micro-hydro and solar plants at Wringinsongo, plus a digital twin monitoring build.",
     proj_3_domain: "IIoT",
 
     // Section 05: Activity Log
@@ -259,14 +259,14 @@ const translations = {
     lbl_domain: "Domain",
     lbl_stack: "Stack",
     lbl_telemetry: "Telemetri",
-    proj_1_title: "Sistem Pemantauan Energi Pintar",
-    proj_1_desc: "Pemantauan energi listrik real-time yang mengumpulkan telemetri daya dari panel peralatan dan mengalirkan data ke platform edge/cloud untuk analisis konsumsi dan peringatan anomali.",
+    proj_1_title: "Monitoring Energi & Okupansi untuk Penghematan Energi",
+    proj_1_desc: "Monitoring energi dan okupansi gedung untuk penghematan energi dan deteksi anomali konsumsi.",
     proj_1_domain: "Manajemen Energi",
-    proj_2_title: "Otomasi Gedung Pintar",
-    proj_2_desc: "Prototipe otomasi gedung yang memantau kondisi lingkungan dan mengendalikan peralatan terhubung melalui arsitektur kontrol terpusat berbasis jadwal dan nilai setpoint.",
+    proj_2_title: "Kit Deteksi Anomali vs IKE",
+    proj_2_desc: "Kit monitoring yang mendeteksi anomali dengan membandingkan konsumsi terukur terhadap IKE (Indeks Konsumsi Energi).",
     proj_2_domain: "BACS / BMS",
-    proj_3_title: "Gateway IoT Industri",
-    proj_3_desc: "Gateway penerjemah protokol yang melakukan polling perangkat lapangan Modbus RTU via RS-485, menyimpan data secara lokal, dan mempublikasikan telemetri ke MQTT dengan store-and-forward.",
+    proj_3_title: "Monitoring PLTMH & PLTS + Digital Twin",
+    proj_3_desc: "Monitoring dan akuisisi data PLTMH dan PLTS di Wringinsongo, serta pembangunan monitoring digital twin.",
     proj_3_domain: "IIoT",
 
     // Section 05: Activity Log
@@ -510,17 +510,17 @@ document.addEventListener('DOMContentLoaded', () => {
       stack: ['ESP32', 'PZEM-004T', 'MQTT', 'Node-RED', 'PostgreSQL'],
       en: {
         domain: 'Energy Management',
-        title: 'Smart Energy Monitoring System',
-        desc: 'Real-time electrical energy monitoring that collects power telemetry from equipment feeders and streams measurements to an edge/cloud platform for consumption analysis and anomaly alerts.',
-        problem: 'Unmonitored feeder loads made it difficult to spot power factor degradation, peak demand spikes, and off-hours equipment waste.',
-        solution: 'Deployed ESP32 + PZEM sensor nodes polling voltage, current, kW, and kWh over UART, publishing JSON payloads via MQTT into Node-RED and PostgreSQL for time-series dashboards.'
+        title: 'Energy & Occupancy Monitoring for Energy Saving',
+        desc: 'Monitoring energy and occupancy in buildings to drive energy saving and detect consumption anomalies.',
+        problem: 'Without visibility into energy use versus room occupancy, waste and abnormal consumption go unnoticed.',
+        solution: 'A monitoring panel installed in the field measures energy and occupancy, enabling energy-saving decisions and anomaly detection.'
       },
       id: {
         domain: 'Manajemen Energi',
-        title: 'Sistem Pemantauan Energi Pintar',
-        desc: 'Pemantauan energi listrik real-time yang mengumpulkan telemetri daya dari panel peralatan dan mengalirkan data ke platform edge/cloud untuk analisis konsumsi dan peringatan anomali.',
-        problem: 'Beban feeder yang tidak terpantau menyulitkan deteksi penurunan faktor daya, lonjakan beban puncak, dan pemborosan daya di luar jam operasional.',
-        solution: 'Memasang node sensor ESP32 + PZEM yang membaca tegangan, arus, kW, dan kWh via UART, lalu mempublikasikan payload JSON melalui MQTT ke Node-RED dan PostgreSQL.'
+        title: 'Monitoring Energi & Okupansi untuk Penghematan Energi',
+        desc: 'Monitoring energi dan okupansi gedung untuk penghematan energi dan deteksi anomali konsumsi.',
+        problem: 'Tanpa data konsumsi energi terhadap okupansi ruangan, pemborosan dan konsumsi abnormal tidak terdeteksi.',
+        solution: 'Panel monitoring terpasang di lapangan mengukur energi dan okupansi untuk keputusan penghematan dan deteksi anomali.'
       }
     },
     proj_2: {
@@ -528,17 +528,17 @@ document.addEventListener('DOMContentLoaded', () => {
       stack: ['ESP32', 'Sensors', 'MQTT', 'PLC', 'Dashboard'],
       en: {
         domain: 'BACS / BMS',
-        title: 'Smart Building Automation',
-        desc: 'Building automation prototype monitoring environmental conditions and controlling connected equipment through a centralized control architecture with scheduled and setpoint-driven logic.',
-        problem: 'Manual HVAC and lighting operation caused inconsistent zone comfort and unnecessary energy usage across operating schedules.',
-        solution: 'Built a centralized supervisory architecture combining environmental sensors, PLC/relay interlocks, and MQTT-connected schedules with live operator override.'
+        title: 'Anomaly Detection Kit vs IKE',
+        desc: 'Monitoring kit that detects anomalies by comparing measured consumption with IKE (Energy Consumption Index).',
+        problem: 'Abnormal consumption is hard to judge without a benchmark such as IKE.',
+        solution: 'An ESP32-based kit with RS-485 modules and a display compares measured consumption against IKE to flag anomalies.'
       },
       id: {
         domain: 'BACS / BMS',
-        title: 'Otomasi Gedung Pintar',
-        desc: 'Prototipe otomasi gedung yang memantau kondisi lingkungan dan mengendalikan peralatan terhubung melalui arsitektur kontrol terpusat berbasis jadwal dan nilai setpoint.',
-        problem: 'Pengoperasian HVAC dan pencahayaan secara manual menyebabkan kenyamanan zona tidak konsisten dan pemborosan energi.',
-        solution: 'Membangun arsitektur pengawasan terpusat yang menggabungkan sensor lingkungan, interlock PLC/relai, dan jadwal terhubung MQTT dengan kontrol operator langsung.'
+        title: 'Kit Deteksi Anomali vs IKE',
+        desc: 'Kit monitoring yang mendeteksi anomali dengan membandingkan konsumsi terukur terhadap IKE (Indeks Konsumsi Energi).',
+        problem: 'Konsumsi abnormal sulit dinilai tanpa tolok ukur seperti IKE.',
+        solution: 'Kit berbasis ESP32 dengan modul RS-485 dan display membandingkan konsumsi terukur dengan IKE untuk menandai anomali.'
       }
     },
     proj_3: {
@@ -546,17 +546,17 @@ document.addEventListener('DOMContentLoaded', () => {
       stack: ['ESP32', 'Modbus RTU', 'RS-485', 'MQTT', 'Edge Computing'],
       en: {
         domain: 'IIoT',
-        title: 'Industrial IoT Gateway',
-        desc: 'Protocol-translating gateway that polls Modbus RTU field devices over RS-485, buffers readings locally, and publishes normalized telemetry upstream over MQTT with store-and-forward on link loss.',
-        problem: 'Legacy RS-485 field meters lacked IP connectivity and dropped telemetry whenever plant Wi-Fi or WAN links experienced brief outages.',
-        solution: 'Engineered an edge gateway with deterministic Modbus RTU polling, local ring-buffer persistence, and automatic MQTT store-and-forward recovery.'
+        title: 'PLTMH & PLTS Monitoring + Digital Twin',
+        desc: 'Monitoring and data acquisition for micro-hydro and solar plants at Wringinsongo, plus a digital twin monitoring build.',
+        problem: 'Remote micro-hydro and solar plants need continuous visibility of their operation.',
+        solution: 'A monitoring and data acquisition system for PLTMH and PLTS, with a digital twin for monitoring.'
       },
       id: {
         domain: 'IIoT',
-        title: 'Gateway IoT Industri',
-        desc: 'Gateway penerjemah protokol yang melakukan polling perangkat lapangan Modbus RTU via RS-485, menyimpan data secara lokal, dan mempublikasikan telemetri ke MQTT dengan store-and-forward.',
-        problem: 'Meter lapangan RS-485 lama tidak memiliki konektivitas IP dan kehilangan data saat jaringan Wi-Fi atau WAN pabrik mengalami gangguan.',
-        solution: 'Merancang gateway edge dengan polling Modbus RTU deterministik, penyimpanan ring-buffer lokal, dan pemulihan otomatis MQTT store-and-forward.'
+        title: 'Monitoring PLTMH & PLTS + Digital Twin',
+        desc: 'Monitoring dan akuisisi data PLTMH dan PLTS di Wringinsongo, serta pembangunan monitoring digital twin.',
+        problem: 'PLTMH dan PLTS di lokasi terpencil membutuhkan visibilitas operasi yang berkelanjutan.',
+        solution: 'Sistem monitoring dan akuisisi data PLTMH dan PLTS, dengan digital twin untuk monitoring.'
       }
     }
   };

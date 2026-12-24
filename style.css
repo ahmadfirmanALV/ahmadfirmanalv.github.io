@@ -1895,3 +1895,10 @@ button {
     transition: none;
   }
 }
+
+/* Profile photo */
+.profile-figure{margin:0 0 2rem;max-width:320px}
+.profile-photo{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;border-radius:12px;border:1px solid var(--primary-subtle);box-shadow:0 0 24px var(--primary-subtle)}
+.profile-figure figcaption{margin-top:.6rem;opacity:.8}
+.activity-photo{object-fit:cover}
+
