@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Engineering Activity & Field Log Data
  * ---------------------------------------------------------------------------
  * Add new portfolio activities here as you log them over the coming days.
@@ -143,12 +143,12 @@ window.PORTFOLIO_ACTIVITIES = [
       category: "iiot",
       status: "documented",
       location: { en: "Online", id: "Online" },
-      title: { en: "Discussions: Zoom & Prof. from UTC America", id: "Diskusi: Zoom & Prof. dari UTC Amerika" },
+      title: { en: "Meeting, Coaching and Preparation", id: "Meeting, Coaching dan Persiapan" },
       summary: {
-        en: "Technical discussion via Zoom and with a professor from UTC, America.",
-        id: "Diskusi teknis via Zoom dan dengan profesor dari UTC, Amerika."
+        en: "Meeting, coaching and preparation.",
+        id: "Meeting, coaching dan persiapan."
       },
-      tags: ["Collaboration", "Research"],
+      tags: ["Meeting", "Coaching", "Preparation"],
       images: [
         { src: dir + "discussion-via-zoom.jpeg", caption: { en: "Discussion via Zoom", id: "Diskusi via Zoom" } },
         { src: dir + "discussion-with-prof-from-utc-amerika.jpeg", caption: { en: "Discussion with Prof. from UTC America", id: "Diskusi dengan Prof. dari UTC Amerika" } }
